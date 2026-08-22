@@ -1,0 +1,69 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /rooms/{roomCode} {
+      allow read: if true;
+
+      allow create: if request.resource.data.keys().hasAll([
+          'letters',
+          'players',
+          'cards',
+          'marks',
+          'scores',
+          'remainingNumbers',
+          'calledHistory',
+          'lastCalledNumber',
+          'currentTurn',
+          'status',
+          'winner',
+          'createdAt'
+        ])
+        && request.resource.data.players is list
+        && request.resource.data.players.size() == 1
+        && request.resource.data.status == 'waiting'
+        && request.resource.data.winner == null;
+
+      allow update: if request.resource.data.players is list
+        && request.resource.data.players.size() <= 2
+        && (
+          (
+            resource.data.players.size() == 1
+            && request.resource.data.players.size() == 2
+            && request.resource.data.cards[resource.data.players[0].id] == resource.data.cards[resource.data.players[0].id]
+            && request.resource.data.marks[resource.data.players[0].id] == resource.data.marks[resource.data.players[0].id]
+            && request.resource.data.diff(resource.data).changedKeys().hasOnly([
+              'players',
+              'cards',
+              'marks',
+              'scores',
+              'status',
+              'currentTurn'
+            ])
+          )
+          || (
+            resource.data.players.size() == 2
+            && request.resource.data.players.size() == 2
+            && request.resource.data.players == resource.data.players
+            && request.resource.data.diff(resource.data).changedKeys().hasOnly([
+              'marks',
+              'remainingNumbers',
+              'calledHistory',
+              'lastCalledNumber',
+              'currentTurn',
+              'status',
+              'winner',
+              'letters',
+              'cards',
+              'scores'
+            ])
+            && (
+              request.resource.data.status != 'finished'
+              || request.resource.data.winner == resource.data.players[0].id
+              || request.resource.data.winner == resource.data.players[1].id
+            )
+          )
+        );
+    }
+  }
+}
