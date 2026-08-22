@@ -4,7 +4,6 @@ import { doc, onSnapshot, runTransaction } from 'firebase/firestore';
 import { Copy, Home, RotateCcw, Trophy } from 'lucide-react';
 import Layout from '../components/Layout.jsx';
 import BingoCard from '../components/BingoCard.jsx';
-import CalledHistory from '../components/CalledHistory.jsx';
 import TurnIndicator from '../components/TurnIndicator.jsx';
 import { db } from '../firebase.js';
 import { createInitialMarks, createNumberPool, generateCard } from '../utils/generateCard.js';
@@ -204,7 +203,6 @@ export default function Game() {
 
   return (
     <Layout compact>
-      <div className="grid gap-4 lg:grid-cols-[1fr_280px]">
         <section className="space-y-4">
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -256,6 +254,12 @@ export default function Game() {
 
           {!finished && (
             <div className="space-y-3">
+              {room.lastCalledNumber && (
+                <div className="rounded-2xl border border-sky-200 bg-sky-50 p-4 text-center">
+                  <p className="text-xs font-black uppercase tracking-[0.18em] text-sky-700">Angka dipilih terakhir</p>
+                  <p className="mt-1 text-6xl font-black text-sky-950">{room.lastCalledNumber}</p>
+                </div>
+              )}
               <TurnIndicator isMyTurn={isMyTurn} status={room.status} opponentReady={opponentReady} />
               {room.status === 'playing' && (
                 <p className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700">
@@ -285,13 +289,6 @@ export default function Game() {
             </p>
           </div>
 
-          {room.lastCalledNumber && (
-            <div className="rounded-2xl border border-sky-200 bg-sky-50 p-4 text-center">
-              <p className="text-xs font-black uppercase tracking-[0.18em] text-sky-700">Angka dipilih terakhir</p>
-              <p className="mt-1 text-6xl font-black text-sky-950">{room.lastCalledNumber}</p>
-            </div>
-          )}
-
           {error && <p className="rounded-xl bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700">{error}</p>}
 
           <BingoCard
@@ -304,9 +301,6 @@ export default function Game() {
             completedLines={myCompletedLines}
           />
         </section>
-
-        <CalledHistory numbers={room.calledHistory || []} />
-      </div>
     </Layout>
   );
 }
