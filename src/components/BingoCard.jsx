@@ -34,9 +34,9 @@ export default function BingoCard({
               ].join(' ')}
               aria-label={`Pilih angka ${value}`}
             >
-              <span className={marked ? 'opacity-50' : ''}>{value}</span>
+              <span>{value}</span>
               {marked && (
-                <span className="pointer-events-none absolute inset-2 grid place-items-center text-5xl font-black leading-none text-rose-500">
+                <span className="pointer-events-none absolute inset-2 grid place-items-center text-5xl font-black leading-none text-rose-500 opacity-40">
                   X
                 </span>
               )}

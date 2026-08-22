@@ -252,7 +252,9 @@ export default function Game() {
                 Main Lagi
               </button>
             </div>
-          ) : (
+          ) : null}
+
+          {!finished && (
             <div className="space-y-3">
               <TurnIndicator isMyTurn={isMyTurn} status={room.status} opponentReady={opponentReady} />
               {room.status === 'playing' && (
@@ -262,15 +264,6 @@ export default function Game() {
               )}
             </div>
           )}
-
-          {room.lastCalledNumber && (
-            <div className="rounded-2xl border border-sky-200 bg-sky-50 p-4 text-center">
-              <p className="text-xs font-black uppercase tracking-[0.18em] text-sky-700">Angka dipilih terakhir</p>
-              <p className="mt-1 text-6xl font-black text-sky-950">{room.lastCalledNumber}</p>
-            </div>
-          )}
-
-          {error && <p className="rounded-xl bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700">{error}</p>}
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
             <p className="mb-3 text-xs font-black uppercase tracking-[0.18em] text-slate-500">Progress</p>
@@ -291,6 +284,15 @@ export default function Game() {
               {myProgress}/5 garis lengkap
             </p>
           </div>
+
+          {room.lastCalledNumber && (
+            <div className="rounded-2xl border border-sky-200 bg-sky-50 p-4 text-center">
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-sky-700">Angka dipilih terakhir</p>
+              <p className="mt-1 text-6xl font-black text-sky-950">{room.lastCalledNumber}</p>
+            </div>
+          )}
+
+          {error && <p className="rounded-xl bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700">{error}</p>}
 
           <BingoCard
             card={myCard}
